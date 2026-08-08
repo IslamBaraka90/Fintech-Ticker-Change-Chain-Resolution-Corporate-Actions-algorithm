@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Fintech Ticker-Change Chain Resolution — Corporate Actions Algorithm"
+message: "If you use this software, please cite it and the companion article."
+type: software
+authors:
+  - name: "The Fintech Builder"
+repository-code: "https://github.com/IslamBaraka90/Fintech-Ticker-Change-Chain-Resolution-Corporate-Actions-algorithm"
+url: "https://thefintechbuilder.com/corporate-actions-and-security-master-data/identity-continuity/ticker-change-chain-resolution/"
+keywords: [fintech, security-master, ticker, symbol-change, point-in-time, reference-data]
+license: MIT
+version: "0.1.0"

@@ -1,0 +1,21 @@
+{
+  "name": "fintech-ticker-chain",
+  "version": "0.1.0",
+  "description": "Point-in-time ticker-change chain resolution over a normalized security master, with symbol-reuse scanning, timelines and a naive-join audit that finds misattributed history.",
+  "keywords": ["fintech", "security-master", "ticker", "symbol-change", "point-in-time", "reference-data", "corporate-actions", "algorithm"],
+  "homepage": "https://github.com/IslamBaraka90/Fintech-Ticker-Change-Chain-Resolution-Corporate-Actions-algorithm",
+  "license": "MIT",
+  "author": "The Fintech Builder",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test \"test/*.test.ts\"",
+    "example": "node --experimental-strip-types examples/quickstart.ts"
+  },
+  "devDependencies": { "typescript": "^5.7.0" }
+}

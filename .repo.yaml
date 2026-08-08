@@ -1,0 +1,73 @@
+repo_slug: "Fintech-Ticker-Change-Chain-Resolution-Corporate-Actions-algorithm"
+github: "IslamBaraka90/Fintech-Ticker-Change-Chain-Resolution-Corporate-Actions-algorithm"
+visibility: "public"
+
+derives_from:
+  topic_id: "D02-F03-A02"
+  title: "Ticker-Change Chain Resolution"
+  domain_id: "D02"
+  domain: "Corporate Actions and Security Master Data"
+  family_id: "D02-F03"
+  family: "Identity Continuity"
+  source_path: "algorithms/domains/D02-corporate-actions-and-security-master-data/D02-F03-identity-continuity/D02-F03-A02-ticker-change-chain-resolution"
+
+article_url: "https://thefintechbuilder.com/corporate-actions-and-security-master-data/identity-continuity/ticker-change-chain-resolution/"
+languages: ["python", "typescript"]
+npm_subpath: "fintech-algorithms/corporate-actions-and-security-master-data/identity-continuity/ticker-change-chain-resolution"
+
+# SECOND repo in D02-F03, and the deliberate contrast with D02-F03-A01. Same family, same two
+# clocks, OPPOSITE decision on unresolvability: A01 returns `ambiguous` as a state because a
+# crosswalk is expected to carry unresolved overlap; this one RAISES, because a venue does not
+# knowingly run two live symbol assignments on one listing. Both READMEs say so explicitly and
+# link each other. That contrast is the most interesting thing about the pair.
+#
+# The defining idea is that A TICKER IS RENTED, NOT OWNED. The fixture is built around it:
+# ALP@XNAS is issuer 001 until 2024, nobody at all through 2025, and issuer 002 from 2026.
+# A price history keyed on 'ALP' spans two unrelated firms and a hole, and NO ROW IN IT LOOKS
+# WRONG. That is the whole topic in one sentence.
+#
+# Split model: the reader keeps the teaching snippet; this repo owns the resolution plus the
+# VIEWS surface (join_audit, symbol_reuse_scan, symbol_timeline, verify_master).
+#
+#   - join_audit -> THE surface, and the one that actually costs money. Resolves each row
+#     TWICE (correctly at its own instant, naively at join_at) and splits the disagreements
+#     into THREE counts rather than one, because they are three different repairs:
+#     misattributed = silently WRONG (both resolve, different issuer — the dangerous one,
+#     nothing downstream notices), naiveDropped = silently LOST (inner join shrinks, row count
+#     still looks plausible), naiveInvented = silently INVENTED (owner attached to a window
+#     nobody held). Issuer not listing, because a listing change inside one issuer is usually
+#     survivable and a change of issuer never is.
+#   - symbol_reuse_scan -> reuse is NORMAL and is reported without failing; crossesIssuers is
+#     the flag that changes what the data means. SIMULTANEOUS holders are separated out as the
+#     only finding that fails ok — that is a broken master, not reuse.
+#   - symbol_timeline -> needs no successful resolution, which is the point: a listing with a
+#     hole, or no symbol at the instant you care about, still has a timeline. RENDERS a broken
+#     listing (overlaps as data) rather than refusing it, unlike build_chain which raises.
+#   - verify_master -> retroactiveChanges and latePublications are the good ones: nothing is
+#     malformed, and both are unfixable at read time. The fixture has a real late publication —
+#     the correction took effect in June and could not be read until December.
+#
+# THE FIXTURE'S BEST HIDDEN DETAIL: the correction (ASG-200 r2, 16:10) was published two
+# minutes BEFORE the successor (ASG-300, 16:12). The venue fixed the record before the new
+# symbol went live, so no consumer ever saw a gap. Easy to miss; called out in the README.
+#
+# NO ARITHMETIC — pure ordering, set logic and interval algebra, like D02-F03-A01. Parity
+# therefore hinges on ORDERING: explicit comparators everywhere (compareText / compareTuple),
+# never a language default sort.
+#
+# EXCEPTION TAXONOMY IS PART OF THE CONTRACT and was matched to the reference exactly:
+# TypeError for a wrong-SHAPE field (malformed instant spelling), ValueError/RangeError for
+# wrong CONTENT (impossible calendar date), ResolutionError (a ValueError/RangeError subclass)
+# for well-formed evidence that cannot produce one answer. The differential test compares
+# exception TYPES, not just values.
+#
+# VERIFIED, NOT ASSUMED. Core differentially tested against the reference on 12,000 randomised
+# inputs across two mutation regimes: 0 divergences, exception types included. Then Python vs
+# TypeScript on 910 scenarios (both directions x 14x14 clock grid, plus all four surfaces, plus
+# a deliberately broken master): BYTE-IDENTICAL JSON, 2.34 MB, nested key order included.
+#
+# Same floor-division calendar fix as D02-F03-A01 — see that repo's note. Tested here too.
+#
+# The example printed one em dash, which breaks a redirected Windows console (cp1252). Output
+# is ASCII-only now; prior repos' examples were already ASCII for the same reason.
+model: "split"
